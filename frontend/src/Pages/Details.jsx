@@ -8,7 +8,7 @@ export default function Details() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    apiRequest(`/api/scrape/${id}`)
+    apiRequest(`${import.meta.env.VITE_API_URL}/api/scrape/${id}`)
       .then((data) => setRecord(data))
       .catch(() => setRecord(null))
       .finally(() => setLoading(false));

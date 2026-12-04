@@ -8,7 +8,7 @@ export default function History() {
 
   const fetchHistory = async () => {
     try {
-      const records = await apiRequest("/api/scrape");
+      const records = await apiRequest(`${import.meta.env.VITE_API_URL}/api/scrape`);
       setData(records);
     } catch (err) {
       console.error(err.message);
@@ -23,7 +23,7 @@ export default function History() {
 
   const handleDelete = async (id) => {
     try {
-      await apiRequest(`/api/scrape/${id}`, { method: "DELETE" });
+      await apiRequest(`${import.meta.env.VITE_API_URL}/api/scrape/${id}`, { method: "DELETE" });
       setData((prev) => prev.filter((item) => item._id !== id));
     } catch (err) {
       alert(err.message);

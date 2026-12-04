@@ -16,7 +16,7 @@ export default function Home() {
     setError("");
 
     try {
-      const created = await apiRequest("/api/scrape", {
+      const created = await apiRequest(`${import.meta.env.VITE_API_URL}/api/scrape`, {
         method: "POST",
         body: JSON.stringify({ url }),
       });

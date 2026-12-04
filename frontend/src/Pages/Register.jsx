@@ -16,7 +16,7 @@ export default function Register({ onLoginSuccess }) {
     setError("");
     setLoading(true);
     try {
-      const data = await apiRequest("/api/auth/register", {
+      const data = await apiRequest(`${import.meta.env.VITE_API_URL}/api/auth/register`, {
         method: "POST",
         body: JSON.stringify({ name, email, password }),
       });

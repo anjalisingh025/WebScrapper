@@ -15,7 +15,7 @@ export default function Login({ onLoginSuccess }) {
     setError("");
     setLoading(true);
     try {
-      const data = await apiRequest("/api/auth/login", {
+      const data = await apiRequest(`${import.meta.env.VITE_API_URL}/api/auth/login`, {
         method: "POST",
         body: JSON.stringify({ email, password }),
       });
